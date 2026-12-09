@@ -217,6 +217,134 @@
 </section>
 
 
+<!-- LIVE PROJECT COST CALCULATOR -->
+<section id="calculator" class="calculator-section">
+
+    <div class="section-header">
+        <span class="section-tag">PROJECT ESTIMATOR</span>
+        <h2>Calculate Your Project Cost</h2>
+        <p>Customize your project and get an instant price estimate.</p>
+    </div>
+
+    <div class="calculator-container">
+
+        <div class="calculator-form">
+
+            <h3>Build Your Project</h3>
+
+            <!-- Service Type -->
+            <label for="projectType">What do you need?</label>
+            <select id="projectType">
+                <option value="website">Business Website</option>
+                <option value="landing">Landing Page</option>
+                <option value="webapp">Web Application</option>
+                <option value="ecommerce">E-commerce Website</option>
+            </select>
+
+            <!-- Project Complexity -->
+<label for="projectComplexity">Project Complexity</label>
+<select id="projectComplexity">
+    <option value="basic">Basic</option>
+    <option value="standard" selected>Standard</option>
+    <option value="advanced">Advanced</option>
+</select>
+            <!-- Number of Pages -->
+            <label for="pageCount">Number of Pages</label>
+            <input
+                type="number"
+                id="pageCount"
+                min="1"
+                max="100"
+                value="5"
+            >
+
+            <!-- Additional Features -->
+            <h3>Additional Features</h3>
+
+            <label class="calculator-option">
+                <input type="checkbox" value="responsive" class="extra-feature">
+                Responsive Design
+            </label>
+
+            <label class="calculator-option">
+                <input type="checkbox" value="seo" class="extra-feature">
+                SEO Optimization
+            </label>
+
+            <label class="calculator-option">
+                <input type="checkbox" value="animation" class="extra-feature">
+                Advanced Animations
+            </label>
+
+            <label class="calculator-option">
+                <input type="checkbox" value="cms" class="extra-feature">
+                CMS Integration
+            </label>
+
+            <label class="calculator-option">
+                <input type="checkbox" value="maintenance" class="extra-feature">
+                Website Maintenance
+            </label>
+
+            <!-- Currency -->
+            <label for="calculatorCurrency">Currency</label>
+            <select id="calculatorCurrency">
+                <option value="USD">USD ($)</option>
+                <option value="INR">INR (₹)</option>
+            </select>
+
+        </div>
+
+        <!-- Price Summary -->
+        <div class="calculator-summary">
+
+            <span class="section-tag">ESTIMATED COST</span>
+
+            <h3>Your Project Estimate</h3>
+
+            <div id="calculatorPrice">--</div>
+            <div class="price-breakdown">
+    <div>
+        <span>Base Price</span>
+        <strong id="basePrice">--</strong>
+    </div>
+
+    <div>
+        <span>Additional Pages</span>
+        <strong id="pagePrice">--</strong>
+    </div>
+    <div>
+    <span>Complexity Adjustment</span>
+    <strong id="complexityPrice">--</strong>
+</div>
+
+    <div>
+        <span>Extra Features</span>
+        <strong id="featurePrice">--</strong>
+    </div>
+
+    <div class="breakdown-total">
+        <span>Total Estimate</span>
+        <strong id="totalPrice">--</strong>
+    </div>
+</div>
+
+            <p>
+                This is an estimated price.
+                Final pricing will be confirmed after project discussion.
+            </p>
+
+            <button type="button" id="calculatorInquiry">
+                Get Project Quote →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- END PROJECT COST CALCULATOR -->
+
         <!-- Pricing Section -->
         <section id="pricing">
 

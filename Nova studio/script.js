@@ -451,3 +451,223 @@ currencySelect.addEventListener("change", function () {
         });
     }
 });
+
+
+// =====================================
+// NOVA STUDIO - LIVE PROJECT CALCULATOR
+// =====================================
+
+(function () {
+
+    const projectType = document.getElementById("projectType");
+    const complexitySelect = document.getElementById("projectComplexity");
+    const pageCount = document.getElementById("pageCount");
+    const currencySelect = document.getElementById("calculatorCurrency");
+    const calculatorPrice = document.getElementById("calculatorPrice");
+    const inquiryButton = document.getElementById("calculatorInquiry");
+    const featureCheckboxes = document.querySelectorAll(".extra-feature");
+
+    // Editable base pricing in INR
+    const pricing = {
+        website: 10000,
+        landing: 5000,
+        webapp: 25000,
+        ecommerce: 20000
+    };
+
+    // Included pages for each service
+    const includedPages = {
+        website: 5,
+        landing: 1,
+        webapp: 5,
+        ecommerce: 5
+    };
+
+    // Additional feature pricing in INR
+    const featurePrices = {
+        responsive: 0,
+        seo: 1500,
+        animation: 2000,
+        cms: 3000,
+        maintenance: 1000
+    };
+    const complexityMultipliers = {
+    basic: 1,
+    standard: 1.25,
+    advanced: 1.5
+};
+
+    // Approximate conversion rate (editable)
+    const INR_PER_USD = 85;
+
+    function calculateProjectCost() {
+
+        const selectedService = projectType.value;
+
+        let pages = parseInt(pageCount.value, 10);
+
+        if (isNaN(pages) || pages < 1) {
+            pages = 1;
+            pageCount.value = 1;
+        }
+
+        if (pages > 100) {
+            pages = 100;
+            pageCount.value = 100;
+        }
+
+        // Base service price
+        let total = pricing[selectedService];
+
+        // Additional page charges
+        const extraPages = Math.max(
+            0,
+            pages - includedPages[selectedService]
+        );
+
+        total += extraPages * 1000;
+
+        // Additional features
+        featureCheckboxes.forEach(function (checkbox) {
+            if (checkbox.checked) {
+                total += featurePrices[checkbox.value] || 0;
+            }
+        });
+// Apply project complexity
+const multiplier = complexityMultipliers[complexitySelect.value] || 1;
+
+const complexityAdjustment = total * (multiplier - 1);
+
+total += complexityAdjustment;
+        // Currency conversion
+        const currency = currencySelect.value;
+
+        const finalPrice = currency === "USD"
+            ? total / INR_PER_USD
+            : total;
+
+        const formattedPrice = new Intl.NumberFormat(
+            currency === "USD" ? "en-US" : "en-IN",
+            {
+                style: "currency",
+                currency: currency,
+                maximumFractionDigits: 0
+            }
+        ).format(finalPrice);
+
+        calculatorPrice.textContent = formattedPrice;
+
+// Price Breakdown
+const baseAmount = pricing[selectedService];
+
+const extraPageAmount = extraPages * 1000;
+
+let featureAmount = 0;
+
+featureCheckboxes.forEach(function (checkbox) {
+    if (checkbox.checked) {
+        featureAmount += featurePrices[checkbox.value] || 0;
+    }
+});
+
+function formatPrice(amount) {
+    const converted = currency === "USD"
+        ? amount / INR_PER_USD
+        : amount;
+
+    return new Intl.NumberFormat(
+        currency === "USD" ? "en-US" : "en-IN",
+        {
+            style: "currency",
+            currency: currency,
+            maximumFractionDigits: 0
+        }
+    ).format(converted);
+}
+
+document.getElementById("basePrice").textContent =
+    formatPrice(baseAmount);
+
+document.getElementById("pagePrice").textContent =
+    formatPrice(extraPageAmount);
+
+document.getElementById("featurePrice").textContent =
+    formatPrice(featureAmount);
+
+    document.getElementById("complexityPrice").textContent =
+    formatPrice(complexityAdjustment);
+document.getElementById("totalPrice").textContent =
+    formattedPrice;
+
+        return {
+            total: total,
+            currency: currency,
+            formattedPrice: formattedPrice,
+            service: selectedService,
+            pages: pages
+        };
+    }
+
+    // Update estimate whenever an option changes
+    projectType.addEventListener("change", calculateProjectCost);
+    complexitySelect.addEventListener("change", calculateProjectCost);
+    pageCount.addEventListener("input", calculateProjectCost);
+    currencySelect.addEventListener("change", calculateProjectCost);
+
+    featureCheckboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", calculateProjectCost);
+    });
+
+    // Send calculator details to contact form
+    inquiryButton.addEventListener("click", function () {
+
+        const result = calculateProjectCost();
+
+        const messageBox = document.getElementById("message");
+
+        const serviceNames = {
+            website: "Business Website",
+            landing: "Landing Page",
+            webapp: "Web Application",
+            ecommerce: "E-commerce Website"
+        };
+        const complexityNames = {
+    basic: "Basic",
+    standard: "Standard",
+    advanced: "Advanced"
+};
+
+const selectedComplexity =
+    complexityNames[complexitySelect.value] || "Standard";
+
+        const selectedFeatures = [];
+
+        featureCheckboxes.forEach(function (checkbox) {
+            if (checkbox.checked) {
+                selectedFeatures.push(checkbox.parentElement.textContent.trim());
+            }
+        });
+
+        const inquiryMessage =
+            "Hello NOVA Studio!\n\n" +
+            "I am interested in a project.\n\n" +
+            "Project Type: " + serviceNames[result.service] + "\n" +
+            "Project Complexity: " + selectedComplexity + "\n" +
+            "Number of Pages: " + result.pages + "\n" +
+            "Additional Features: " +
+            (selectedFeatures.length ? selectedFeatures.join(", ") : "None") + "\n" +
+            "Estimated Cost: " + result.formattedPrice + "\n\n" +
+            "Please contact me with more details.";
+
+        messageBox.value = inquiryMessage;
+
+        document.getElementById("contact").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    });
+
+    // Initial calculation
+    calculateProjectCost();
+
+})();

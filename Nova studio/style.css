@@ -1383,3 +1383,256 @@ body.intro-active .logo img {
     transform: none;
     box-shadow: none;
 }
+
+
+/* =====================================
+   NOVA STUDIO - PROJECT COST CALCULATOR
+===================================== */
+
+.calculator-section {
+    padding: 100px 8%;
+    background: #0b0b14;
+}
+
+.calculator-section .section-header {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.calculator-section .section-tag {
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.calculator-section .section-header h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    color: #fff;
+    margin: 15px 0;
+}
+
+.calculator-section .section-header p {
+    color: #aaa0bd;
+}
+
+.calculator-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.calculator-form,
+.calculator-summary {
+    background: #12121f;
+    border: 1px solid rgba(167, 139, 250, 0.16);
+    border-radius: 20px;
+    padding: 35px;
+}
+
+.calculator-form h3,
+.calculator-summary h3 {
+    color: #fff;
+    font-size: 21px;
+    margin-bottom: 25px;
+}
+
+.calculator-form > label:not(.calculator-option) {
+    display: block;
+    color: #c7c3d2;
+    font-size: 14px;
+    margin: 20px 0 10px;
+}
+
+.calculator-form select,
+.calculator-form input[type="number"] {
+    width: 100%;
+    padding: 14px 16px;
+    background: #1b1b2b;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+.calculator-form select:focus,
+.calculator-form input[type="number"]:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px rgba(167,139,250,0.12);
+}
+
+.calculator-form select option {
+    background: #161625;
+    color: #fff;
+}
+
+.calculator-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #c7c3d2;
+    font-size: 14px;
+    margin: 17px 0;
+    cursor: pointer;
+}
+
+.calculator-option input {
+    accent-color: #a78bfa;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.calculator-summary {
+    position: sticky;
+    top: 30px;
+    text-align: center;
+}
+
+#calculatorPrice {
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+    color: #b69aff;
+    margin: 25px 0;
+    overflow-wrap: anywhere;
+}
+
+.calculator-summary p {
+    color: #aaa0bd;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+#calculatorInquiry {
+    width: 100%;
+    padding: 16px;
+    background: linear-gradient(90deg, #8b5cf6, #b69aff);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#calculatorInquiry:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139,92,246,0.3);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .calculator-section {
+        padding: 70px 5%;
+    }
+
+    .calculator-container {
+        grid-template-columns: 1fr;
+    }
+
+    .calculator-form,
+    .calculator-summary {
+        padding: 25px 20px;
+    }
+
+    .calculator-summary {
+        position: static;
+    }
+}
+/* PRICE BREAKDOWN */
+.price-breakdown {
+    margin-top: 25px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+}
+
+.price-breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    color: #b8b8c8;
+    font-size: 14px;
+}
+
+.price-breakdown strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.price-breakdown .breakdown-total {
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.price-breakdown .breakdown-total strong {
+    color: #b69cff;
+    font-size: 18px;
+}
+/* NOVA STUDIO - MOBILE RESPONSIVE CALCULATOR */
+
+@media (max-width: 768px) {
+    .calculator-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .calculator-form,
+    .calculator-summary {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .calculator-section {
+        padding: 60px 16px;
+    }
+
+    .calculator-summary {
+        text-align: center;
+    }
+
+    #calculatorPrice {
+        font-size: 32px;
+    }
+
+    .price-breakdown {
+        text-align: left;
+    }
+
+    .calculator-option {
+        font-size: 14px;
+    }
+
+    #calculatorInquiry {
+        width: 100%;
+    }
+}
+/* MOBILE BACK TO TOP BUTTON FIX */
+@media (max-width: 768px) {
+    .back-to-top {
+        width: 48px;
+        height: 48px;
+        right: 15px;
+        bottom: 15px;
+        z-index: 999;
+        opacity: 0.85;
+    }
+}
+@media (max-width: 768px) {
+    .back-to-top {
+        display: none;
+    }
+}
